@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OBAYEDZONE — Computer & Security Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --paper: #1B1E2E;
+    --page: #1B1E2E;
+    --ink: #101014;
+    --ink-soft: #B9BAC6;
+    --text-light: #F2F2F5;
+    --blue: #2F6FED;
+    --green: #00C853;
+    --orange: #FF6B35;
+    --pink: #FF3D81;
+    --yellow: #FFC700;
+    --line: #101014;
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+
+  html[lang="bn"], html[lang="bn"] body, html[lang="bn"] input, html[lang="bn"] button {
+    font-family: 'Noto Sans Bengali', var(--body) !important;
+  }
+  html[lang="bn"] .brand, html[lang="bn"] h1, html[lang="bn"] h2, html[lang="bn"] h3 {
+    font-family: 'Noto Sans Bengali', var(--display) !important;
+    font-weight: 700;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text-light);
+    font-family: var(--body);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* STICKY HEADER */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background:
+      linear-gradient(180deg, rgba(10,14,39,0.88), rgba(10,14,39,0.93)),
+      url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=60') center/cover no-repeat;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+  }
+  .nav-top, .nav-bottom {
+    display: flex;
+    max-width: 100%;
+  }
+  .nav-top {
+    align-items: center; justify-content: space-between;
+    padding: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-bottom {
+    align-items: center; justify-content: center;
+    padding: 0;
+  }
+  .nav-top .wrap, .nav-bottom .wrap {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-top .wrap { padding: 16px 24px; }
+  .nav-bottom .wrap { padding: 12px 24px; justify-content: center; }
+  
+  .brand-section {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  }
+  .brand {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 34px;
+    color: #FFFFFF;
+    letter-spacing: -0.02em;
+    margin: 0;
+    line-height: 1.1;
+  }
+  .brand::after {
+    content: ".";
+    color: var(--blue);
+  }
+  .brand-tagline {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding-left: 60px;
+  }
+  .nav-bottom {
+    background: var(--paper);
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .navlinks {
+    display: flex; gap: 12px; list-style: none; margin: 0; padding: 0;
+  }
+  .navlinks a {
+    color: var(--ink); font-family: var(--body);
+    font-size: 13px; font-weight: 700;
+    padding: 6px 15px;
+    border-radius: 100px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    display: inline-block;
+    transition: transform .15s, box-shadow .15s, background .15s, color .15s;
+  }
+  .navlinks a:hover {
+    color: #FFFFFF;
+    background: var(--blue);
+    transform: translate(-2px,-2px);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .navlinks li.active a {
+    color: #FFFFFF;
+    background: var(--blue);
+    box-shadow: 2px 2px 0 var(--orange);
+  }
+  
+  .lang-btn {
+    font-family: var(--mono); font-size: 12px; font-weight: 600;
+    background: transparent; color: var(--blue);
+    border: 1.5px solid var(--blue); padding: 5px 12px;
+    border-radius: 100px; cursor: pointer; transition: all .2s;
+    flex-shrink: 0;
+  }
+  .lang-btn:hover { background: rgba(47,111,237,0.1); }
+
+  /* HAZARD STRIPE */
+  .stripe {
+    height: 14px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--yellow), var(--yellow) 16px,
+      var(--ink) 16px, var(--ink) 32px
+    );
+  }
+
+  /* HERO */
+  header.hero {
+    position: relative;
+    padding: 72px 0 56px;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(47,111,237,0.10), transparent 40%),
+      radial-gradient(circle at 8% 85%, rgba(255,107,53,0.12), transparent 40%);
+  }
+  .status-badge {
+    position: absolute;
+    top: 40px; right: 24px;
+    background: var(--ink); color: var(--bg);
+    font-family: var(--mono); font-size: 13px; font-weight: 700;
+    padding: 10px 18px; border-radius: 100px;
+    display: flex; align-items: center; gap: 10px;
+    transform: rotate(4deg);
+    box-shadow: 5px 5px 0 var(--green);
+  }
+  .status-badge .blip {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--green);
+    animation: blip 1.4s ease-in-out infinite;
+  }
+  @keyframes blip {
+    0%,100% { opacity: 1; }
+    50% { opacity: .6; }
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 13px; font-weight: 700;
+    background: var(--yellow);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    padding: 6px 14px; border-radius: 100px;
+    margin-bottom: 28px;
+  }
+
+  h1.title {
+    font-family: var(--display);
+    font-size: clamp(44px, 8vw, 88px);
+    line-height: 1.1;
+    margin: 0 0 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    max-width: 900px;
+  }
+  h1.title .hl-mark {
+    position: relative; display: inline-block;
+    background: var(--orange); color: var(--bg);
+    padding: 0 12px; transform: rotate(-1.5deg);
+  }
+
+  .lede {
+    font-size: 19px;
+    color: var(--ink-soft);
+    max-width: 560px;
+    margin: 0 0 40px;
+    font-weight: 500;
+  }
+  .cta-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--mono);
+    font-size: 15px; font-weight: 700;
+    padding: 16px 30px;
+    border-radius: 100px;
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 3px solid var(--ink);
+    transition: transform .12s, box-shadow .12s;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+    box-shadow: 6px 6px 0 var(--blue);
+  }
+  .btn-primary:hover { transform: translate(-3px,-3px); box-shadow: 9px 9px 0 var(--blue); }
+  .btn-ghost {
+    background: var(--bg);
+    color: var(--ink);
+    box-shadow: 6px 6px 0 var(--orange);
+  }
+  .btn-ghost:hover { transform: translate(-3px,-3px); box-shadow: 9px 9px 0 var(--orange); }
+
+  /* MARQUEE TICKER */
+  .ticker {
+    background: var(--ink);
+    color: var(--bg);
+    overflow: hidden;
+    white-space: nowrap;
+    border-top: 3px solid var(--ink);
+    border-bottom: 3px solid var(--ink);
+    padding: 16px 0;
+  }
+  .ticker-track {
+    display: inline-flex;
+    animation: scroll 22s linear infinite;
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .ticker-item {
+    font-family: var(--mono); font-size: 16px; font-weight: 700;
+    padding: 0 28px; display: inline-flex; align-items: center; gap: 12px;
+    text-transform: uppercase; letter-spacing: 0.03em;
+  }
+  .ticker-item.c-blue { color: #7CA6FF; }
+  .ticker-item.c-green { color: #63EA9B; }
+  .ticker-item.c-orange { color: #FFA27C; }
+  .ticker-item.c-pink { color: #FF8DB8; }
+  .ticker-item .sep { opacity: .4; }
+
+  /* SECTIONS */
+  section { padding: 88px 0; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 13px; font-weight: 700;
+    color: var(--ink); background: var(--yellow);
+    padding: 6px 14px; border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .kicker .n { color: var(--blue); font-weight: 800; }
+  h2.sec-title {
+    font-family: var(--display);
+    font-size: clamp(34px, 5vw, 52px);
+    margin: 0 0 40px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  /* ABOUT */
+  #about { background: var(--paper); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
+  .about-grid {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: start;
+  }
+  .about-text p { color: var(--text-light); margin: 0 0 18px; font-size: 17px; font-weight: 500; }
+  .about-text strong { background: var(--yellow); color: var(--ink); padding: 0 6px; border-radius: 3px; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stat-grid .stat-card {
+    background: var(--bg);
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .stat-card b { display: block; font-family: var(--display); font-size: 26px; font-weight: 800; color: var(--ink); }
+  .stat-card span { font-size: 13px; color: #44444F; font-family: var(--mono); font-weight: 600; }
+  .stat-grid .stat-card:nth-child(1) { border-color: var(--blue); }
+  .stat-grid .stat-card:nth-child(2) { border-color: var(--green); }
+  .stat-grid .stat-card:nth-child(3) { border-color: var(--orange); }
+  .stat-grid .stat-card:nth-child(4) { border-color: var(--pink); }
+
+  /* SKILLS */
+  .skill-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .skill-card {
+    border-radius: 20px;
+    padding: 26px;
+    color: var(--bg);
+    transform: rotate(-1deg);
+    transition: transform .18s;
+  }
+  .skill-groups .skill-card:nth-child(2) { transform: rotate(0.8deg); }
+  .skill-groups .skill-card:nth-child(3) { transform: rotate(-0.6deg); }
+  .skill-card:hover { transform: rotate(0deg) scale(1.02); }
+  .skill-card.c1 { background: var(--blue); }
+  .skill-card.c2 { background: var(--orange); }
+  .skill-card.c3 { background: var(--pink); }
+  .skill-card h3 {
+    font-family: var(--display); font-size: 20px; font-weight: 800;
+    margin: 0 0 16px;
+  }
+  .skill-card ul { list-style: none; margin: 0; padding: 0; }
+  .skill-card li {
+    font-size: 15px; padding: 8px 0;
+    font-weight: 600;
+    border-bottom: 1.5px dashed rgba(255,255,255,0.4);
+  }
+  .skill-card li:last-child { border-bottom: none; }
+
+  /* SERVICES */
+  .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .service-card {
+    display: flex; align-items: center; gap: 24px;
+    background: #FFFFFF; color: var(--ink);
+    border: 3px solid var(--ink); border-radius: 20px;
+    padding: 24px; cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .service-card:hover { transform: translate(-4px,-4px); }
+  .service-card.c1 { box-shadow: 6px 6px 0 var(--blue); }
+  .service-card.c1:hover { box-shadow: 10px 10px 0 var(--blue); }
+  .service-card.c2 { box-shadow: 6px 6px 0 var(--orange); }
+  .service-card.c2:hover { box-shadow: 10px 10px 0 var(--orange); }
+  .service-card.c3 { box-shadow: 6px 6px 0 var(--pink); }
+  .service-card.c3:hover { box-shadow: 10px 10px 0 var(--pink); }
+  .service-card.c4 { box-shadow: 6px 6px 0 var(--green); }
+  .service-card.c4:hover { box-shadow: 10px 10px 0 var(--green); }
+
+  .service-card img {
+    width: 120px; height: 120px; object-fit: cover;
+    border: 3px solid var(--ink); border-radius: 16px;
+    flex-shrink: 0;
+  }
+  .service-card h3 { font-family: var(--display); font-size: 21px; margin: 0 0 8px; font-weight: 800; line-height: 1.3; }
+  .service-card p { margin: 0; color: #55555F; font-size: 14.5px; font-weight: 500; }
+  .stamp {
+    font-family: var(--mono); font-size: 12px; font-weight: 700;
+    border: 2.5px solid var(--green); color: var(--green);
+    padding: 6px 10px; border-radius: 8px;
+    transform: rotate(-6deg); margin-left: auto;
+    white-space: nowrap;
+  }
+
+  /* MODAL PAGE STYLE (NEO-BRUTALISM) */
+  .service-modal {
+    display: none;
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(16, 16, 20, 0.5);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    justify-content: center; align-items: center;
+    padding: 20px;
+  }
+  .modal-content {
+    background: var(--page);
+    color: var(--text-light);
+    border: 4px solid var(--ink);
+    border-radius: 24px;
+    max-width: 700px; width: 100%;
+    padding: 40px;
+    box-shadow: 12px 12px 0 var(--ink);
+    position: relative;
+    max-height: 90vh; overflow-y: auto;
+    animation: modalOpen 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes modalOpen {
+    from { transform: scale(0.9) translateY(20px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    background: var(--yellow); color: var(--ink);
+    border: 2px solid var(--ink); border-radius: 50%;
+    width: 40px; height: 40px; font-size: 20px; font-weight: 800;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    box-shadow: 2px 2px 0 var(--ink);
+    transition: all 0.1s;
+  }
+  .modal-close:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+  .modal-close:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+  
+  .modal-hero-img {
+    width: 100%; height: 240px; object-fit: cover;
+    border: 3px solid var(--ink); border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .modal-title { font-family: var(--display); font-size: 32px; font-weight: 800; margin: 0 0 16px; color: #FFFFFF; }
+  .modal-desc { font-size: 16px; color: var(--ink-soft); margin-bottom: 24px; line-height: 1.7; }
+  
+  .features-list { list-style: none; padding: 0; margin: 0 0 32px 0; }
+  .features-list li {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 15px; font-weight: 600; padding: 10px 0;
+    border-bottom: 1px dashed rgba(255,255,255,0.1);
+  }
+  .features-list li::before {
+    content: "✓"; color: var(--green); font-weight: 800; font-size: 18px;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--ink);
+    color: var(--bg);
+    border-top: 3px solid var(--ink);
+  }
+  .contact-inner { text-align: center; }
+  #contact .kicker { background: var(--yellow); color: var(--ink); }
+  #contact h2 {
+    font-family: var(--display); font-size: clamp(36px,6vw,60px);
+    margin: 0 0 20px; font-weight: 800; letter-spacing: -0.02em;
+  }
+  #contact .lede2 { color: rgba(255,255,255,0.65); max-width: 480px; margin: 0 auto 40px; font-size: 17px; }
+  .contact-email {
+    font-family: var(--display); font-size: clamp(22px,4vw,34px); font-weight: 800;
+    color: var(--bg); display: inline-block;
+    padding: 16px 32px;
+    border: 3px solid var(--bg);
+    border-radius: 100px;
+    transition: background .15s, color .15s, transform .15s;
+  }
+  .contact-email:hover { background: var(--green); color: var(--ink); border-color: var(--green); transform: scale(1.04); }
+  .contact-whatsapp {
+    display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono);
+    font-size: 16px; color: #25D366; margin: 16px 0;
+    font-weight: 700; transition: all .2s;
+  }
+  .contact-whatsapp:hover { transform: scale(1.05); }
+  .contact-socials {
+    display: flex; gap: 14px; justify-content: center; margin-top: 36px;
+    flex-wrap: wrap;
+  }
+  .contact-socials a {
+    color: var(--bg);
+    font-family: var(--mono); font-size: 13px; font-weight: 700;
+    border: 2px solid rgba(255,255,255,0.3);
+    padding: 8px 18px; border-radius: 100px;
+    transition: border-color .15s, background .15s;
+  }
+  .contact-socials a:hover { border-color: var(--bg); background: rgba(255,255,255,0.08); }
+
+  footer {
+    padding: 28px 0;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--bg);
+    background: var(--ink);
+  }
+
+  /* MEDIA QUERIES (UPDATED FOR MOBILE FIXES) */
+  @media (max-width: 900px) {
+    .navlinks { gap: 10px; }
+  }
+  @media (max-width: 760px) {
+    /* Updated Mobile Header Alignment */
+    .nav-top .wrap { 
+      flex-direction: row; 
+      justify-content: space-between; 
+      align-items: flex-start;
+      padding: 16px 16px; 
+    }
+    .brand-section { align-items: flex-start; }
+    .brand { font-size: 26px; line-height: 1; }
+    /* Tagline positioned perfectly under the middle of OBAYEDZONE */
+    .brand-tagline { padding-left: 48px; font-size: 8px; margin-top: 3px; } 
+    .lang-btn { margin-top: 2px; padding: 5px 12px; font-size: 11px; }
+
+    /* Updated Mobile Menu Centering & Spacing */
+    .nav-bottom .wrap { padding: 12px 10px; }
+    .navlinks { 
+      width: 100%; 
+      justify-content: center; 
+      gap: 5px; /* Reduced gap */
+      flex-wrap: nowrap;
+      overflow-x: auto; 
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+    .navlinks::-webkit-scrollbar { display: none; } /* Hide scrollbar */
+    .navlinks a { 
+      font-size: 11px; /* Smaller font to fit in one line */
+      padding: 6px 10px; 
+      border-width: 1px;
+      box-shadow: 1.5px 1.5px 0 var(--ink);
+    }
+    .navlinks a:hover { transform: translate(-1px,-1px); box-shadow: 2.5px 2.5px 0 var(--ink); }
+    .navlinks li.active a { box-shadow: 1.5px 1.5px 0 var(--orange); }
+
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card { flex-direction: column; text-align: center; }
+    .service-card img { margin: 0 auto; }
+    .stamp { margin: 12px auto 0; }
+    .about-grid { grid-template-columns: 1fr; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    .skill-groups { grid-template-columns: 1fr; }
+    .status-badge { position: static; display: inline-flex; margin-bottom: 24px; transform: rotate(0deg); }
+    header.hero { padding-top: 40px; }
+    .modal-content { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-top">
+    <div class="wrap">
+      <div class="brand-section">
+        <a href="#" class="brand">OBAYEDZONE</a>
+        <span class="brand-tagline" id="navTagline">TECH, SECURITY & POS SOLUTIONS</span>
+      </div>
+      <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">Bangla</button>
+    </div>
+  </div>
+  <div class="nav-bottom">
+    <div class="wrap">
+      <ul class="navlinks">
+        <li class="active" onclick="setActive(this)"><a href="#hero" id="mHome">Home</a></li>
+        <li onclick="setActive(this)"><a href="#about" id="mAbout">About</a></li>
+        <li onclick="setActive(this)"><a href="#skills" id="mSkills">Skills</a></li>
+        <li onclick="setActive(this)"><a href="#services" id="mServices">Services</a></li>
+        <li onclick="setActive(this)"><a href="#contact" id="mContact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="hero">
+  <div class="status-badge"><span class="blip"></span> <span id="heroStatus">SYSTEM ONLINE</span></div>
+  <div class="wrap">
+    <div class="hero-tag">⚡ <span id="heroTag">Computer Technician</span></div>
+    <h1 class="title"><span id="heroTitle">Your Device,<br>Fixed & Secured,<br><span class="hl-mark">I'm Here.</span></span></h1>
+    <p class="lede" id="heroLede">Hardware repair, OS installation, CCTV security systems, Smart door locks & Inventory POS solutions — reliable, fast & honest service.</p>
+    <div class="cta-row">
+      <a href="#services" class="btn btn-primary" id="btnServices">Services →</a>
+      <a href="#contact" class="btn btn-ghost" id="btnContact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item c-blue">🔧 PC REPAIR <span class="sep">//</span></span>
+    <span class="ticker-item c-green">📹 CCTV SETUP <span class="sep">//</span></span>
+    <span class="ticker-item c-orange">🛡️ IP LOCK INSTALL <span class="sep">//</span></span>
+    <span class="ticker-item c-pink">💾 OS & POS <span class="sep">//</span></span>
+    <span class="ticker-item c-blue">🔧 PC REPAIR <span class="sep">//</span></span>
+    <span class="ticker-item c-green">📹 CCTV SETUP <span class="sep">//</span></span>
+    <span class="ticker-item c-orange">🛡️ IP LOCK INSTALL <span class="sep">//</span></span>
+    <span class="ticker-item c-pink">💾 OS & POS <span class="sep">//</span></span>
+  </div>
+</div>
+<div class="stripe"></div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="kicker"><span class="n">01</span> ABOUT</div>
+    <h2 class="sec-title" id="aboutTitle">About Me</h2>
+    <div class="about-grid">
+      <div class="about-text" id="aboutText">
+        <p>I am <strong>OBAYED</strong>, a professional <strong>Computer, Security & POS Solutions Technician</strong>. I have hands-on expertise in PC/laptop hardware repair, OS installations, and advanced <strong>CCTV security systems, Intercom setups, IP smart door locks</strong>, plus <strong>professional Inventory POS systems</strong> for retail shops.</p>
+        <p>Slow device, virus infected, CCTV issues, door lock setup, or POS configuration — fast, dependable solutions with honesty and fair pricing.</p>
+        <p>My goal: understand your exact needs and deliver high-quality service every time.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card"><b>PC</b><span id="stat1">Hardware Repair</span></div>
+        <div class="stat-card"><b id="stat2Title">CCTV</b><span id="stat2">Security Cameras</span></div>
+        <div class="stat-card"><b>POS</b><span id="stat3">Inventory Systems</span></div>
+        <div class="stat-card"><b id="stat4Title">2013</b><span id="stat4">Service Active</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="kicker"><span class="n">02</span> SKILLS</div>
+    <h2 class="sec-title" id="skillsTitle">Skills</h2>
+    <div class="skill-groups">
+      <div class="skill-card c1">
+        <h3 id="skillGroup1">🔧 Hardware & OS</h3>
+        <ul id="skillList1">
+          <li>PC & Laptop Repair</li>
+          <li>Component Diagnosis</li>
+          <li>Windows / Linux Install</li>
+          <li>Virus & Malware Removal</li>
+        </ul>
+      </div>
+      <div class="skill-card c2">
+        <h3 id="skillGroup2">📹 Smart Security</h3>
+        <ul id="skillList2">
+          <li>CCTV Camera Setup</li>
+          <li>Intercom Installation</li>
+          <li>IP Door Lock Config</li>
+          <li>Alarm Systems Setup</li>
+        </ul>
+      </div>
+      <div class="skill-card c3">
+        <h3 id="skillGroup3">💼 Business Solutions</h3>
+        <ul id="skillList3">
+          <li>Inventory POS Sales</li>
+          <li>POS Software Setup</li>
+          <li>Router / Wi-Fi Setup</li>
+          <li>Network Troubleshooting</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe"></div>
+
+<!-- SERVICES SECTION -->
+<section id="services">
+  <div class="wrap">
+    <div class="kicker"><span class="n">03</span> SERVICES</div>
+    <h2 class="sec-title" id="servicesTitle">Services</h2>
+    <div class="services-grid">
+      
+      <div class="service-card c1" onclick="openServicePage(0)">
+        <img src="https://images.unsplash.com/photo-1588508065123-287b28e013da?auto=format&fit=crop&w=150&q=80" alt="PC Repair">
+        <div>
+          <h3 id="service1Title">PC & Laptop Repair</h3>
+          <p id="service1Desc">Hardware diagnosis & fixes, OS installations, software setup & virus removal for all devices.</p>
+        </div>
+        <div class="stamp">FIXED ✓</div>
+      </div>
+      
+      <div class="service-card c2" onclick="openServicePage(1)">
+        <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=150&q=80" alt="CCTV Security">
+        <div>
+          <h3 id="service2Title">CCTV & Security Systems</h3>
+          <p id="service2Desc">Complete CCTV camera installation, Intercom systems, IP door locks & security alarm setup.</p>
+        </div>
+        <div class="stamp">SECURED ✓</div>
+      </div>
+      
+      <div class="service-card c3" onclick="openServicePage(2)">
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=150&q=80" alt="POS System">
+        <div>
+          <h3 id="service3Title">Inventory & POS Systems</h3>
+          <p id="service3Desc">Sales & complete setup of professional Inventory POS systems for retail shops & businesses.</p>
+        </div>
+        <div class="stamp">SETUP ✓</div>
+      </div>
+      
+      <div class="service-card c4" onclick="openServicePage(3)">
+        <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=150&q=80" alt="Network Setup">
+        <div>
+          <h3 id="service4Title">Network & Wi-Fi Setup</h3>
+          <p id="service4Desc">Router config, Wi-Fi coverage optimization, LAN cabling & network troubleshooting solutions.</p>
+        </div>
+        <div class="stamp">ONLINE ✓</div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- DYNAMIC DETAILS SERVICE PAGE (MODAL) -->
+<div id="serviceModal" class="service-modal" onclick="closeServicePage(event)">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeServicePage(event, true)">×</button>
+    <img id="modalImg" class="modal-hero-img" src="" alt="Service Image">
+    <h2 id="modalTitle" class="modal-title"></h2>
+    <p id="modalDesc" class="modal-desc"></p>
+    <ul id="modalFeatures" class="features-list"></ul>
+    <div style="text-align: center; margin-top: 20px;">
+      <a href="#contact" class="btn btn-primary" onclick="closeServicePage(event, true)" id="modalCtaBtn">Get This Service</a>
+    </div>
+  </div>
+</div>
+
+<section id="contact">
+  <div class="wrap contact-inner">
+    <div class="kicker"><span class="n">04</span> CONTACT</div>
+    <h2 id="contactTitle">Need Service?</h2>
+    <p class="lede2" id="contactDesc">For any computer, CCTV, POS or networking issues — contact via email or WhatsApp below.</p>
+    <a href="mailto:obayedzone@gmail.com" class="contact-email">obayedzone@gmail.com</a><br>
+    <a href="https://wa.me/96893045704" target="_blank" class="contact-whatsapp">💬 WhatsApp: +968 9304 5704</a>
+    <div class="contact-socials">
+      <a href="#">GitHub</a>
+      <a href="#">Facebook</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span id="footerText">© 2026 OBAYED — Computer Technician & Security Specialist</span>
+  </div>
+</footer>
+
+<script>
+// DETAIL PAGES DATA FOR BOTH LANGUAGES
+const servicePagesData = {
+  en: [
+    {
+      title: "PC & Laptop Repair",
+      img: "https://images.unsplash.com/photo-1588508065123-287b28e013da?auto=format&fit=crop&w=700&q=80",
+      desc: "Full hardware diagnosis, slow computer speed optimization, and professional part replacement to keep your devices healthy and durable.",
+      features: ["Motherboard & Chip-level Troubleshooting", "Windows 10/11 & Linux OS Clean Installation", "Advanced Malware, Spyware & Virus Removal", "Ram, SSD, Hard-disk & Battery Replacement"]
+    },
+    {
+      title: "CCTV & Security Systems",
+      img: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=700&q=80",
+      desc: "Modern security solutions for your home, apartment, or commercial office to monitor operations and control access smartly from anywhere.",
+      features: ["HD & IP CCTV Camera Installation & Configuration", "Multi-flat Intercom System Wiring & Setup", "Smart WiFi/IP Digital Door Lock Installation", "Remote Video Surveillance via Smartphone Apps"]
+    },
+    {
+      title: "Inventory & POS Systems",
+      img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80",
+      desc: "Automate your retail shop, supermarket, or cafe with premium hardware and flawless point-of-sale management software tools.",
+      features: ["POS Software Setup & Inventory Management", "Barcode Scanner & Thermal Receipt Printer Integration", "Cash Drawer & Touchscreen Terminal Configuration", "Sales Reporting & Multi-user Authentication Setup"]
+    },
+    {
+      title: "Network & Wi-Fi Setup",
+      img: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=700&q=80",
+      desc: "High-speed network architecture setups designed to eliminate dead zones and maximize stable internet data flow across rooms.",
+      features: ["Advanced Dual-Band Router & Access Point Configuration", "Double NAT & Firewall Optimization Solutions", "LAN/Ethernet Structural Cabling & Port Punching", "Wi-Fi Signal Coverage Extension & Speed Tuning"]
+    }
+  ],
+  bn: [
+    {
+      title: "পিসি ও ল্যাপটপ মেরামত",
+      img: "https://images.unsplash.com/photo-1588508065123-287b28e013da?auto=format&fit=crop&w=700&q=80",
+      desc: "ডিভাইস সুরক্ষিত ও দীর্ঘস্থায়ী রাখতে সম্পূর্ণ হার্ডওয়্যার পরীক্ষা, স্লো কম্পিউটার স্পিড অপ্টিমাইজেশন এবং প্রফেশনাল পার্টস প্রতিস্থাপন সেবা।",
+      features: ["মাদারবোর্ড ও চিপ-লেভেল ট্রাবলশুটিং", "উইন্ডোজ ১০/১১ এবং লিনাক্স ওএস ক্লিন ইনস্টলেশন", "অ্যাডভান্সড ম্যালওয়্যার, স্পাইওয়্যার ও ভাইরাস রিমুভাল", "র‌্যাম, এসএসডি, হার্ডডিস্ক ও ব্যাটারি পরিবর্তন"]
+    },
+    {
+      title: "সিসিটিভি ও সিকিউরিটি সিস্টেম",
+      img: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=700&q=80",
+      desc: "আপনার বাড়ি, দোকান বা অফিসের জন্য আধুনিক সিকিউরিটি সলিউশন, যার মাধ্যমে যেকোনো জায়গা থেকে স্মার্টলি সবকিছু তদারকি করতে পারবেন।",
+      features: ["এইচডি এবং আইপি সিসিটিভি ক্যামেরা ইনস্টলেশন", "মাল্টি-ফ্ল্যাট ইন্টারকম সিস্টেম ওয়্যারিং ও সেটআপ", "স্মার্ট ওয়াই-ফাই/আইপি ডিজিটাল ডোর লক কনফিগারেশন", "স্মার্টফোন অ্যাপের মাধ্যমে রিমোট ভিডিও মনিটরিং"]
+    },
+    {
+      title: "ইনভেন্টরি ও পস সিস্টেম",
+      img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80",
+      desc: "খুচরা দোকান, সুপারমার্কেট বা রেস্তোরাঁকে অটোমেট করতে প্রিমিয়াম হার্ডওয়্যার এবং ত্রুটিহীন পয়েন্ট-অব-সেল ম্যানেজমেন্ট সফটওয়্যার টুলস সেটআপ।",
+      features: ["পস সফটওয়্যার সেটআপ এবং ইনভেন্টরি ম্যানেজমেন্ট", "বারকোড স্ক্যানার ও থার্মাল রিসিট প্রিন্টার সংযোগ", "ক্যাশ ড্রয়ার এবং টাচস্ক্রিন টার্মিনাল কনফিগারেশন", "বিক্রয় রিপোর্ট ট্র্যাকিং ও মাল্টি-ইউজার সিকিউরিটি"]
+    },
+    {
+      title: "নেটওয়ার্ক ও ওয়াই-ফাই সেটআপ",
+      img: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=700&q=80",
+      desc: "ডেড জোন দূর করে পুরো ভবনে হাই-স্পিড নেটওয়ার্ক আর্কিটেকচার এবং স্থিতিশীল ইন্টারনেট ডেটা প্রবাহ নিশ্চিত করার সমাধান।",
+      features: ["অ্যাডভান্সড ডুয়াল-ব্যান্ড রাউটার ও অ্যাক্সেস পয়েন্ট কনফিগারেশন", "ডাবল ন্যাট (Double NAT) ও ফায়ারওয়াল অপ্টিমাইজেশন", "ল্যান/ইথারনেট স্ট্রাকচারাল ক্যাবলিং ও পোর্ট পাঞ্চিং", "ওয়াই-ফাই সিগন্যাল কভারেজ এক্সটেনশন ও স্পিড টিউনিং"]
+    }
+  ]
+};
+
+const langData = {
+  en: {
+    navTagline: "TECH, SECURITY & POS SOLUTIONS",
+    mHome: "Home", mAbout: "About", mSkills: "Skills", mServices: "Services", mContact: "Contact",
+    heroStatus: "SYSTEM ONLINE",
+    heroTag: "Computer Technician",
+    heroTitle: "Your Device,<br>Fixed & Secured,<br><span class=\"hl-mark\">I'm Here.</span>",
+    heroLede: "Hardware repair, OS installation, CCTV security systems, Smart door locks & Inventory POS solutions — reliable, fast & honest service.",
+    btnServices: "Services →",
+    btnContact: "Contact",
+    langBtn: "Bangla",
+    aboutTitle: "About Me",
+    aboutText: '<p>I am <strong>OBAYED</strong>, a professional <strong>Computer, Security & POS Solutions Technician</strong>. I have hands-on expertise in PC/laptop hardware repair, OS installations, and advanced <strong>CCTV security systems, Intercom setups, IP smart door locks</strong>, plus <strong>professional Inventory POS systems</strong> for retail shops.</p><p>Slow device, virus infected, CCTV issues, door lock setup, or POS configuration — fast, dependable solutions with honesty and fair pricing.</p><p>My goal: understand your exact needs and deliver high-quality service every time.</p>',
+    stat1: "Hardware Repair",
+    stat2Title: "CCTV",
+    stat2: "Security Cameras",
+    stat3: "Inventory Systems",
+    stat4Title: "2013",
+    stat4: "Service Active",
+    skillsTitle: "Skills",
+    skillGroup1: "🔧 Hardware & OS",
+    skillGroup2: "📹 Smart Security",
+    skillGroup3: "💼 Business Solutions",
+    skillList1: ["PC & Laptop Repair", "Component Diagnosis", "Windows / Linux Install", "Virus & Malware Removal"],
+    skillList2: ["CCTV Camera Setup", "Intercom Installation", "IP Door Lock Config", "Alarm Systems Setup"],
+    skillList3: ["Inventory POS Sales", "POS Software Setup", "Router / Wi-Fi Setup", "Network Troubleshooting"],
+    servicesTitle: "Services",
+    service1Title: "PC & Laptop Repair",
+    service1Desc: "Hardware diagnosis & fixes, OS installations, software setup & virus removal for all devices.",
+    service2Title: "CCTV & Security Systems",
+    service2Desc: "Complete CCTV camera installation, Intercom systems, IP door locks & security alarm setup.",
+    service3Title: "Inventory & POS Systems",
+    service3Desc: "Sales & complete setup of professional Inventory POS systems for retail shops & businesses.",
+    service4Title: "Network & Wi-Fi Setup",
+    service4Desc: "Router config, Wi-Fi coverage optimization, LAN cabling & network troubleshooting solutions.",
+    contactTitle: "Need Service?",
+    contactDesc: "For any computer, CCTV, POS or networking issues — contact via email or WhatsApp below.",
+    footerText: "© 2026 OBAYED — Computer Technician & Security Specialist",
+    modalCtaBtn: "Get This Service"
+  },
+  bn: {
+    navTagline: "টেক, সিকিউরিটি ও পস সলিউশন",
+    mHome: "হোম", mAbout: "সম্পর্কে", mSkills: "দক্ষতা", mServices: "সার্ভিসসমূহ", mContact: "যোগাযোগ",
+    heroStatus: "সিস্টেম অনলাইন",
+    heroTag: "কম্পিউটার টেকনিশিয়ান",
+    heroTitle: "আপনার ডিভাইস,<br>ঠিক ও সুরক্ষিত,<br><span class=\"hl-mark\">আমি আছি।</span>",
+    heroLede: "কম্পিউটার হার্ডওয়্যার ও ওএস ফিক্স, SMART সিকিউরিটি সিস্টেম (সিসিটিভি, ইন্টারকম, আইপি লক) এবং ব্যবসার জন্য ইনভেন্টরি POS সেটআপের নির্ভরযোগ্য ও দ্রুত সেবা।",
+    btnServices: "সার্ভিসসমূহ দেখুন →",
+    btnContact: "যোগাযোগ করুন",
+    langBtn: "English",
+    aboutTitle: "আমার সম্পর্কে",
+    aboutText: '<p>আমি <strong>ওবায়েদ</strong>, একজন পেশাদার <strong>কম্পিউটার, স্মার্ট সিকিউরিটি ও পস সলিউশন টেকনিশিয়ান</strong>। পিসি-ল্যাপটপ হার্ডওয়্যার মেরামত, অপারেটিং সিস্টেম ইনস্টলেশনের পাশাপাশি <strong>সিসিটিভি ক্যামেরা, ইন্টারকম, আইপি ডোর লক</strong> এবং <strong>ইনভেন্টরি পস সিস্টেম</strong> সেটআপে আমার দীর্ঘ অভিজ্ঞতা রয়েছে।</p><p>ধীরগতির ডিভাইস, virus সমস্যা, সিসিটিভি সমস্যা, দরজার লক সেটআপ বা পস কনফিগারেশন — সবকিছুতে দ্রুত, নির্ভরযোগ্য সমাধান সততা ও ন্যায্য মূল্যে।</p><p>আমার লক্ষ্য: আপনার চাহিদা বুঝে প্রতিবার সেরা সেবা প্রদান করা।</p>',
+    stat1: "হার্ডওয়্যার মেরামত",
+    stat2Title: "সিসিটিভি",
+    stat2: "নিরাপত্তা ক্যামেরা",
+    stat3: "ইনভেন্টরি সিস্টেম",
+    stat4Title: "২০১৩",
+    stat4: "সেবা চালু",
+    skillsTitle: "দক্ষতা",
+    skillGroup1: "🔧 হার্ডওয়্যার ও ওএস",
+    skillGroup2: "📹 সিকিউরিটি সিস্টেম",
+    skillGroup3: "💼 বিজনেস সリューション",
+    skillList1: ["পিসি ও ল্যাপটপ মেরামত", "কম্পোনেন্ট ডায়াগনসিস", "উইন্ডোজ / লিনাক্স ইনস্টল", "ভাইরাস রিমুভাল"],
+    skillList2: ["সিসিটিভি ক্যামেরা সেটআপ", "ইন্টারকম ইনস্টলেশন", "আইপি লক কনফিগারেশন", "অ্যালার্ম সিস্টেম"],
+    skillList3: ["পস সিস্টেম বিক্রি", "পস সফটওয়্যার সেটআপ", "রাউটার ওয়াই-ফাই সেটআপ", "নেটওয়ার্ক সমাধান"],
+    servicesTitle: "সেবাসমূহ",
+    service1Title: "পিসি ও ল্যাপটপ মেরামত",
+    service1Desc: "হার্ডওয়্যার নির্ণয় ও সমাধান, ওএস ইনস্টলেশন, সফটওয়্যার সেটআপ ও ভাইরাস অপসারণ।",
+    service2Title: "সিসিটিভি ও সিকিউরিটি সিস্টেম",
+    service2Desc: "সম্পূর্ণ সিসিটিভি ক্যামেরা ইনস্টলেশন, ইন্টারকম, আইপি লক ও অ্যালার্ম সিস্টেম সেটআপ।",
+    service3Title: "ইনভেন্টরি ও পস সিস্টেম",
+    service3Desc: "পেশাদার পস সিস্টেম বিক্রয় ও সম্পূর্ণ সেটআপ দোকান ও ব্যবসার জন্য।",
+    service4Title: "নেটওয়ার্ক ও ওয়াই-ফাই সেটআপ",
+    service4Desc: "রাউটার কনফিগারেশন, ওয়াই-ফাই কভারেজ, ল্যান ক্যাবলিং ও নেটওয়ার্ক সমাধান।",
+    contactTitle: "সেবা দরকার?",
+    contactDesc: "যেকোনো কম্পিউটার, সিসিটিভি, পস বা নেটওয়ার্ক সমস্যায় ইমেইল বা হোয়াটসঅ্যাপে যোগাযোগ করুন।",
+    footerText: "© ২০২৬ ওবায়েদ — কম্পিউটার টেকনিশিয়ান ও সিকিউরিটি বিশেষজ্ঞ",
+    modalCtaBtn: "এই সেবাটি নিন"
+  }
+};
+
+let currentLang = 'en';
+
+// OPEN DETAILS MODAL PAGE
+function openServicePage(index) {
+  const pageData = servicePagesData[currentLang][index];
+  document.getElementById('modalImg').src = pageData.img;
+  document.getElementById('modalTitle').textContent = pageData.title;
+  document.getElementById('modalDesc').textContent = pageData.desc;
+  
+  const featuresUl = document.getElementById('modalFeatures');
+  featuresUl.innerHTML = '';
+  pageData.features.forEach(feature => {
+    const li = document.createElement('li');
+    li.textContent = feature;
+    featuresUl.appendChild(li);
+  });
+  
+  document.getElementById('modalCtaBtn').textContent = langData[currentLang].modalCtaBtn;
+  document.getElementById('serviceModal').style.display = 'flex';
+  document.body.style.overflow = 'hidden'; // Stop background scrolling
+}
+
+// CLOSE DETAILS MODAL PAGE
+function closeServicePage(event, forced = false) {
+  if (forced || event.target.id === 'serviceModal') {
+    document.getElementById('serviceModal').style.display = 'none';
+    document.body.style.overflow = 'auto'; // Enable scrolling back
+  }
+}
+
+function toggleLanguage() {
+  currentLang = currentLang === 'en' ? 'bn' : 'en';
+  const data = langData[currentLang];
+  
+  document.getElementById('langBtn').textContent = data.langBtn;
+  document.getElementById('navTagline').textContent = data.navTagline;
+  
+  document.getElementById('mHome').textContent = data.mHome;
+  document.getElementById('mAbout').textContent = data.mAbout;
+  document.getElementById('mSkills').textContent = data.mSkills;
+  document.getElementById('mServices').textContent = data.mServices;
+  document.getElementById('mContact').textContent = data.mContact;
+  
+  document.getElementById('heroStatus').textContent = data.heroStatus;
+  document.getElementById('heroTag').textContent = data.heroTag;
+  document.getElementById('heroTitle').innerHTML = data.heroTitle;
+  document.getElementById('heroLede').textContent = data.heroLede;
+  document.getElementById('btnServices').textContent = data.btnServices;
+  document.getElementById('btnContact').textContent = data.btnContact;
+  
+  document.getElementById('aboutTitle').textContent = data.aboutTitle;
+  document.getElementById('aboutText').innerHTML = data.aboutText;
+  document.getElementById('stat1').textContent = data.stat1;
+  document.getElementById('stat2Title').textContent = data.stat2Title;
+  document.getElementById('stat2').textContent = data.stat2;
+  document.getElementById('stat3').textContent = data.stat3;
+  document.getElementById('stat4Title').textContent = data.stat4Title;
+  document.getElementById('stat4').textContent = data.stat4;
+  
+  document.getElementById('skillsTitle').textContent = data.skillsTitle;
+  document.getElementById('skillGroup1').textContent = data.skillGroup1;
+  document.getElementById('skillGroup2').textContent = data.skillGroup2;
+  document.getElementById('skillGroup3').textContent = data.skillGroup3;
+  
+  data.skillList1.forEach((skill, i) => {
+    if (document.querySelectorAll('#skillList1 li')[i]) {
+      document.querySelectorAll('#skillList1 li')[i].textContent = skill;
+    }
+  });
+  data.skillList2.forEach((skill, i) => {
+    if (document.querySelectorAll('#skillList2 li')[i]) {
+      document.querySelectorAll('#skillList2 li')[i].textContent = skill;
+    }
+  });
+  data.skillList3.forEach((skill, i) => {
+    if (document.querySelectorAll('#skillList3 li')[i]) {
+      document.querySelectorAll('#skillList3 li')[i].textContent = skill;
+    }
+  });
+  
+  document.getElementById('servicesTitle').textContent = data.servicesTitle;
+  document.getElementById('service1Title').textContent = data.service1Title;
+  document.getElementById('service1Desc').textContent = data.service1Desc;
+  document.getElementById('service2Title').textContent = data.service2Title;
+  document.getElementById('service2Desc').textContent = data.service2Desc;
+  document.getElementById('service3Title').textContent = data.service3Title;
+  document.getElementById('service3Desc').textContent = data.service3Desc;
+  document.getElementById('service4Title').textContent = data.service4Title;
+  document.getElementById('service4Desc').textContent = data.service4Desc;
+  
+  document.getElementById('contactTitle').textContent = data.contactTitle;
+  document.getElementById('contactDesc').textContent = data.contactDesc;
+  document.getElementById('footerText').textContent = data.footerText;
+  
+  document.documentElement.lang = currentLang;
+}
+
+function setActive(element) {
+  const items = document.querySelectorAll('.navlinks li');
+  items.forEach(item => item.classList.remove('active'));
+  element.classList.add('active');
+}
+</script>
+
+</body>
+</html>
